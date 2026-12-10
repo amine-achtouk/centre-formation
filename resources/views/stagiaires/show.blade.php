@@ -11,5 +11,19 @@
          alt="Photo de {{ $stagiaire->prenom }}" width="120">
     @endif
 
+    <h4 class="mt-4">Historique des inscriptions</h4>
+<ul>
+    @forelse ($stagiaire->inscriptions as $inscription)
+        <li>
+            {{ $inscription->filiere->nom }}
+            - {{ $inscription->annee_scolaire }}
+            ({{ $inscription->statut }})
+        </li>
+    @empty
+        <li>Aucune inscription.</li>
+    @endforelse
+</ul>
+
+
     <a href="{{ route('filieres.index') }}" class="btn btn-secondary">Retour</a>
 @endsection

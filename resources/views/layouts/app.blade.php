@@ -14,6 +14,7 @@
             <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}">Accueil</a>
             <a class="nav-link {{ request()->routeIs('filieres.*') ? 'active' : '' }}" href="{{ route('filieres.index') }}">Filières</a>
             <a class="nav-link {{ request()->routeIs('stagiaires.*') ? 'active' : '' }}" href="{{ route('stagiaires.index') }}">Stagiaires</a>
+            <a class="nav-link {{ request()->routeIs('inscriptions.*') ? 'active' : '' }}" href="{{ route('inscriptions.index') }}">Inscriptions</a>
             <a class="nav-link {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">Contact</a>
         </div>
     </div>

@@ -8,4 +8,9 @@ class Filiere extends Model
 {
     protected $fillable = ['code', 'nom', 'description'];
 
+    public function inscriptions()
+{
+    return $this->hasMany(Inscription::class);
+}
+
 }

@@ -1,0 +1,14 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8607
+    [34mall[39m: [
+      [34;4mApp\Models\Inscription[39;24m {#8624
+        [34mid[39m: [35m1[39m,
+        [34mstagiaire_id[39m: [35m3[39m,
+        [34mfiliere_id[39m: [35m1[39m,
+        [34mdate_inscription[39m: [32m"[39m[32m2026-12-06[39m[32m"[39m,
+        [34mannee_scolaire[39m: [32m"[39m[32m2026/2027[39m[32m"[39m,
+        [34mstatut[39m: [32m"[39m[32mactive[39m[32m"[39m,
+        [34mcreated_at[39m: [32m"[39m[32m2026-12-09 22:23:24[39m[32m"[39m,
+        [34mupdated_at[39m: [32m"[39m[32m2026-12-09 22:23:24[39m[32m"[39m,
+      },
+    ],
+  }
