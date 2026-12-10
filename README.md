@@ -1,58 +1,122 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+# Centre de Formation
+ 
+A web application built with **Laravel 13** to manage a training center: programs (filières), trainees (stagiaires) and their enrollments (inscriptions).
+ 
+Built as a learning project following the course *Développement d'applications Web avec Laravel 13* (ISTA Agadir).
+ 
+## Features
+ 
+- **Filières**: full CRUD (list, create, show, edit, delete) with server-side validation and pagination
+- **Stagiaires**: full CRUD, photo upload, search by name / first name / email
+- **Inscriptions**: enroll a stagiaire in a filière using dropdowns, with a rule preventing duplicates (same stagiaire + filière + school year)
+- Eloquent relationships (`hasMany` / `belongsTo`) and eager loading to avoid the N+1 problem
+- Shared Blade layout with Bootstrap 5, active navigation link and flash messages
+ 
+## Tech stack
+ 
+- PHP 8.3+
+- Laravel 13
+- MySQL / MariaDB
+- Blade + Bootstrap 5.3 (CDN)
+ 
+## Database schema
+ 
 ```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+filieres ──< inscriptions >── stagiaires
+```
+ 
+| Table | Columns |
+|---|---|
+| `filieres` | id, code (unique), nom, description, timestamps |
+| `stagiaires` | id, nom, prenom, email (unique), date_naissance, photo, timestamps |
+| `inscriptions` | id, stagiaire_id (FK), filiere_id (FK), date_inscription, annee_scolaire, statut, timestamps |
+ 
+`inscriptions` has a unique constraint on `(stagiaire_id, filiere_id, annee_scolaire)`.
+ 
+## Installation
+ 
+```bash
+git clone <repository-url> centre-formation
+cd centre-formation
+ 
+composer install
+cp .env.example .env
+php artisan key:generate
+```
+ 
+Create an empty database named `centre_formation`, then configure `.env`:
+ 
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=centre_formation
+DB_USERNAME=root
+DB_PASSWORD=
+```
+ 
+Run the migrations, seed sample data, link the storage folder (needed for photos) and start the server:
+ 
+```bash
+php artisan migrate
+php artisan db:seed --class=FiliereSeeder
+php artisan storage:link
+php artisan serve
+```
+ 
+Open <http://127.0.0.1:8000>.
+ 
+## Routes
+ 
+| Resource | URL | Controller |
+|---|---|---|
+| Home | `/` | view |
+| Contact | `/contact` | view |
+| Filières | `/filieres` | `FiliereController` (resource) |
+| Stagiaires | `/stagiaires` | `StagiaireController` (resource) |
+| Inscriptions | `/inscriptions` | `InscriptionController` (index, create, store, destroy) |
+ 
+List all routes with `php artisan route:list`.
+ 
+## Project structure
+ 
+```
+app/
+├── Http/Controllers/    FiliereController, StagiaireController, InscriptionController
+└── Models/              Filiere, Stagiaire, Inscription
+database/
+├── migrations/
+└── seeders/             FiliereSeeder
+resources/views/
+├── layouts/app.blade.php
+├── filieres/  stagiaires/  inscriptions/
+├── home.blade.php
+└── contact.blade.php
+routes/web.php
+```
+ 
+## Useful commands
+ 
+```bash
+php artisan make:model Xxx -m                              # model + migration
+php artisan make:controller XxxController --resource --model=Xxx
+php artisan migrate / migrate:rollback / migrate:status
+php artisan migrate:fresh --seed                           # reset the database (deletes data)
+php artisan tinker                                         # test Eloquent in the console
+```
+ 
+## Roadmap
+ 
+- [x] Environment, routing, MVC, Blade layout
+- [x] Migrations, seeders, Eloquent
+- [x] CRUD with validation
+- [x] Relationships and eager loading
+- [x] File upload, search, pagination
+- [ ] Authentication, middleware and policies
+- [ ] REST API with API Resources and Sanctum
+- [ ] Feature tests
+ 
+## Author
+ 
+Built by *Your Name* as part of the TSDDOWFS program, ISTA Agadir.
+ 
