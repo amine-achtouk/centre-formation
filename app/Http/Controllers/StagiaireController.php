@@ -57,6 +57,11 @@ class StagiaireController extends Controller
      */
     public function show(Stagiaire $stagiaire)
     {
+        $stagiaire->load([
+            'inscriptions' => fn ($query) => $query->latest('date_inscription'),
+            'inscriptions.filiere',
+        ]);
+
         return view('stagiaires.show', compact('stagiaire'));
     }
 

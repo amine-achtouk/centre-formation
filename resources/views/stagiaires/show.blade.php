@@ -18,6 +18,9 @@
             {{ $inscription->filiere->nom }}
             - {{ $inscription->annee_scolaire }}
             ({{ $inscription->statut }})
+            @if ($inscription->date_inscription)
+            ({{ $inscription->date_inscription }})
+        @endif
         </li>
     @empty
         <li>Aucune inscription.</li>
